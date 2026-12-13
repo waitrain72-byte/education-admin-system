@@ -72,11 +72,13 @@ const blocks = [
 .auth {
   position: relative;
   min-height: 100vh;
+  min-height: 100dvh;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   padding: 72px 16px 40px;
   background: var(--xm-bg-page);
-  overflow: hidden;
+  overflow-x: hidden;
 }
 
 .auth__timetable {
@@ -93,6 +95,7 @@ const blocks = [
   background-size: calc((100% - 48px) / 7) calc((100% - 48px) / 5);
   background-position: 24px 24px;
   opacity: 0.85;
+  overflow: hidden;
   pointer-events: none;
 }
 
@@ -105,11 +108,7 @@ const blocks = [
   color: #fff;
   font-size: 13px;
   font-weight: 600;
-  opacity: 0.16;
-}
-
-:global(html.dark) .auth__block {
-  opacity: 0.22;
+  opacity: var(--xm-auth-block-opacity, 0.16);
 }
 
 .auth__corner {
@@ -147,9 +146,11 @@ const blocks = [
   position: relative;
   z-index: 1;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
-  width: 400px;
+  width: min(400px, 100%);
   max-width: 100%;
+  min-width: 0;
 }
 
 .auth__brand {
@@ -186,6 +187,10 @@ const blocks = [
 }
 
 @media (max-width: 640px) {
+  .auth {
+    padding: 64px 14px 28px;
+  }
+
   .auth__timetable {
     gap: 6px;
     padding: 12px;

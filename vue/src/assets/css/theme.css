@@ -13,6 +13,12 @@
    课程封面色另有一套固定色板（utils/courseColor.ts，白字在上面对比度都 ≥ 4.5）。
    ============================================================ */
 
+html,
+body {
+    background-color: var(--xm-bg-page);
+    color: var(--xm-text-primary);
+}
+
 body {
     font-family: 'MiSans', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, 'Segoe UI',
         sans-serif;
@@ -31,6 +37,7 @@ html:root {
 
     /* 页面与卡片背景 */
     --xm-bg-page: #f3f5f4;
+    --xm-auth-block-opacity: 0.16;
     --xm-bg-card: #ffffff;
     --xm-bg-sunken: #eef2f0;
     --xm-bg-hover: #eaf0ed;
@@ -92,6 +99,7 @@ html:root {
 
 html.dark:root {
     --xm-bg-page: #0e1311;
+    --xm-auth-block-opacity: 0.22;
     --xm-bg-card: #151c19;
     --xm-bg-sunken: #111714;
     --xm-bg-hover: #1d2622;

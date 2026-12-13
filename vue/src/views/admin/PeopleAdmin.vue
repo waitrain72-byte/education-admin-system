@@ -121,7 +121,7 @@
           </el-table-column>
         </template>
 
-        <el-table-column :label="$t('admin.people.actions')" width="170" fixed="right">
+        <el-table-column :label="$t('admin.people.actions')" width="170" :fixed="isMobile ? false : 'right'">
           <template #default="{ row }">
             <el-button link type="primary" @click="openForm(row)">{{ $t('admin.people.editShort') }}</el-button>
             <el-button link :disabled="isSelf(row)" @click="resetPassword(row)">{{ $t('admin.people.resetPassword') }}</el-button>
@@ -198,6 +198,7 @@ import { ElMessage, ElMessageBox } from '@/utils/element-plus'
 import UserAvatar from '@/components/UserAvatar.vue'
 import { useUser } from '@/components/useUser'
 import { useDownload } from '@/composables/useDownload'
+import { useMediaQuery } from '@vueuse/core'
 import { useSkeleton } from '@/composables/useSkeleton'
 import TableSkeleton from '@/components/skeleton/TableSkeleton.vue'
 import { apiMessage, t } from '@/i18n'
@@ -211,6 +212,7 @@ const API: Record<Tab, string> = { students: '/student', teachers: '/teacher', a
 
 const IMPORT_URL = `${(import.meta.env.VITE_BASE_URL as string) || '/api'}/student/import`
 
+const isMobile = useMediaQuery('(max-width: 768px)')
 const route = useRoute()
 const router = useRouter()
 const { user, patchUser } = useUser()

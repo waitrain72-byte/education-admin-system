@@ -191,6 +191,7 @@ onMounted(refreshCaptcha)
 
 .captcha :deep(.el-input) {
   flex: 1;
+  min-width: 0;
 }
 
 .captcha__img {
@@ -268,5 +269,15 @@ onMounted(refreshCaptcha)
 .form-foot a {
   color: var(--xm-brand);
   font-weight: 600;
+}
+
+@media (max-width: 360px) {
+  .captcha {
+    gap: 8px;
+  }
+
+  .captcha__img {
+    width: 104px;
+  }
 }
 </style>

@@ -59,6 +59,7 @@
           v-if="mine.total > mine.pageSize"
           class="msg-pager"
           layout="prev, pager, next"
+          :size="isNarrow ? 'small' : 'default'"
           :total="mine.total"
           :page-size="mine.pageSize"
           :current-page="mine.pageNum"
@@ -103,6 +104,7 @@
           v-if="notices.total > notices.pageSize"
           class="msg-pager"
           layout="prev, pager, next"
+          :size="isNarrow ? 'small' : 'default'"
           :total="notices.total"
           :page-size="notices.pageSize"
           :current-page="notices.pageNum"
@@ -112,7 +114,7 @@
     </el-tabs>
 
     <!-- 通知详情 -->
-    <el-drawer v-model="detailVisible" :title="detail?.title" size="440px">
+    <el-drawer v-model="detailVisible" :title="detail?.title" :size="detailDrawerSize">
       <template v-if="detail">
         <p class="detail-meta num">{{ detail.time }}<template v-if="detail.user"> · {{ detail.user }}</template></p>
         <p class="detail-content">{{ detail.content }}</p>
@@ -120,7 +122,7 @@
     </el-drawer>
 
     <!-- 发布 / 编辑通知（管理员） -->
-    <el-drawer v-model="formVisible" :title="form.id ? $t('messageCenter.editNotice') : $t('messageCenter.compose')" size="460px">
+    <el-drawer v-model="formVisible" :title="form.id ? $t('messageCenter.editNotice') : $t('messageCenter.compose')" :size="formDrawerSize">
       <el-form ref="formRef" :model="form" :rules="rules" label-position="top">
         <el-form-item prop="title" :label="$t('pages.notice.title')">
           <el-input id="notice-title" v-model="form.title" maxlength="100" show-word-limit />
@@ -139,6 +141,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue'
+import { useMediaQuery } from '@vueuse/core'
 import { useRoute, useRouter } from 'vue-router'
 import type { FormInstance, FormRules } from 'element-plus'
 import { Close, Search } from '@element-plus/icons-vue'
@@ -157,6 +160,10 @@ const route = useRoute()
 const router = useRouter()
 const { hasPermission } = useUser()
 const messageStore = useMessageStore()
+
+const isNarrow = useMediaQuery('(max-width: 560px)')
+const detailDrawerSize = computed(() => (isNarrow.value ? '100%' : '440px'))
+const formDrawerSize = computed(() => (isNarrow.value ? '100%' : '460px'))
 
 const tab = ref<string>(route.query.tab === 'notices' ? 'notices' : 'mine')
 const canManageNotice = computed(() => hasPermission('notice:manage'))

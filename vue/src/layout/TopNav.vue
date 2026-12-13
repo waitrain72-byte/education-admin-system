@@ -292,6 +292,9 @@ const items = computed(() => mainNav(user.value.role))
     display: none;
     flex-direction: column;
     height: auto;
+    max-height: calc(100vh - var(--xm-nav-height));
+    max-height: calc(100dvh - var(--xm-nav-height));
+    overflow-y: auto;
     padding: 8px 12px 12px;
     background: var(--xm-bg-card);
     border-bottom: 1px solid var(--xm-border);

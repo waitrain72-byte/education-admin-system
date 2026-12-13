@@ -294,6 +294,9 @@ export default {
         dashboard: {
             entry: '数据大屏',
             exit: '退出大屏',
+            mobileTitle: '建议横屏或使用电脑查看',
+            mobileHint: '数据大屏按 1920×1080 宽屏设计，手机竖屏缩放后文字过小，建议横屏或电脑访问。',
+            mobileContinue: '继续查看',
             adminTitle: '教学运行中心',
             adminSubtitle: '教务管理系统 · 数据大屏',
             teacherTitle: '我的教学',

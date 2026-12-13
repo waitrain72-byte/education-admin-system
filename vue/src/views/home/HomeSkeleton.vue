@@ -293,4 +293,18 @@ const role = computed(() => user.value.role)
 .hs-progress__list dd {
   margin: 0;
 }
+
+@media (max-width: 640px) {
+  .hs-next {
+    width: 100%;
+  }
+
+  .hs-quick {
+    width: 100%;
+  }
+
+  .hs-quick__item {
+    min-width: 0;
+  }
+}
 </style>

@@ -403,6 +403,7 @@ npm run build:mp-weixin   # 生产构建，产物在 dist/build/mp-weixin
 - [ ] `CORS_ALLOWED_ORIGINS` 收紧到实际前端域名
 - [ ] 小程序 AppID 替换为自己的
 - [ ] 修改默认管理员密码
+- [ ] 生产环境 Nginx 屏蔽外网访问 `/api/doc.html`、`/api/v3/api-docs`、`/api/webjars/` 及隐藏文件，并补充安全响应头（`X-Frame-Options`、`X-Content-Type-Options`）
 - [ ] 保持 SQL 注入防御约定：Mapper 一律 `#{}` 预编译（禁用 `${}`）、不开 `allowMultiQueries`、枚举入参白名单校验
 - [ ] 高并发场景：调整 `spring.datasource.hikari.maximum-pool-size`，多实例部署需引入 Redis 外置 Session/验证码（登录失败计数、防重复提交、大屏与推荐缓存目前都是进程内实现，仅适用单实例）
 

@@ -163,4 +163,15 @@ const isZh = computed(() => currentLocale() === 'zh-CN')
   border-color: var(--xm-bg-card);
   box-shadow: 0 0 0 2px var(--xm-text-primary);
 }
+
+@media (max-width: 560px) {
+  .appearance--wide .appearance__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .appearance--wide .seg {
+    max-width: 100%;
+  }
+}
 </style>

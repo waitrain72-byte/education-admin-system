@@ -409,6 +409,25 @@
         </div>
       </footer>
     </div>
+
+    <!-- 手机竖屏提示：大屏按 1920×1080 缩放，竖屏字号极小，提供清晰引导与一键退出 -->
+    <div v-if="showPortraitTip" class="screen-mobile-tip" role="dialog" aria-modal="true">
+      <div class="screen-mobile-tip__card">
+        <h2 class="screen-mobile-tip__title">{{ $t('pages.dashboard.mobileTitle') }}</h2>
+        <p class="screen-mobile-tip__desc">{{ $t('pages.dashboard.mobileHint') }}</p>
+        <div class="screen-mobile-tip__actions">
+          <button type="button" class="screen-mobile-tip__btn" @click="goBack">{{ $t('pages.dashboard.exit') }}</button>
+          <button type="button" class="screen-mobile-tip__btn screen-mobile-tip__btn--primary" @click="dismissPortraitTip = true">
+            {{ $t('pages.dashboard.mobileContinue') }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 小屏继续浏览时的正常尺寸退出按钮（防止缩放后顶部按钮点不到） -->
+    <button v-if="isCompactScreen && !showPortraitTip" type="button" class="screen-mobile-exit" @click="goBack">
+      {{ $t('pages.dashboard.exit') }}
+    </button>
   </div>
 </template>
 
@@ -470,9 +489,15 @@ const displayName = (name: string) => (projection.value ? maskName(name) : name)
 
 // ========== 缩放 ==========
 const scale = ref(1)
+const isPortraitPhone = ref(false)
+const isCompactScreen = ref(false)
+const dismissPortraitTip = ref(false)
+const showPortraitTip = computed(() => isPortraitPhone.value && !dismissPortraitTip.value)
 const screenStyle = computed(() => ({ transform: `translate(-50%, -50%) scale(${scale.value})` }))
 const fit = () => {
   scale.value = Math.min(window.innerWidth / DESIGN_W, window.innerHeight / DESIGN_H)
+  isPortraitPhone.value = window.innerWidth <= 640 && window.innerHeight > window.innerWidth
+  isCompactScreen.value = window.innerWidth <= 900
 }
 
 const goBack = () => {
@@ -845,6 +870,7 @@ onBeforeUnmount(() => {
 .screen-viewport {
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   background: #050807;
   overflow: hidden;
   position: relative;
@@ -1799,5 +1825,80 @@ h2 {
     padding-left: 16px;
     border-left: 1px solid var(--line-strong);
   }
+}
+
+.screen-mobile-tip {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(5, 8, 7, 0.86);
+  backdrop-filter: blur(6px);
+}
+
+.screen-mobile-tip__card {
+  width: min(360px, 100%);
+  padding: 22px 20px;
+  border: 1px solid #22302b;
+  border-radius: 14px;
+  background: #121a17;
+  color: #e6ece9;
+  text-align: center;
+}
+
+.screen-mobile-tip__title {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #e6ece9;
+}
+
+.screen-mobile-tip__desc {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #b4c0bb;
+}
+
+.screen-mobile-tip__actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.screen-mobile-tip__btn {
+  padding: 9px 16px;
+  border: 1px solid #2f3d37;
+  border-radius: 9px;
+  background: #161f1c;
+  color: #e6ece9;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.screen-mobile-tip__btn--primary {
+  border-color: #3fb08f;
+  background: #3fb08f;
+  color: #0c110f;
+  font-weight: 600;
+}
+
+.screen-mobile-exit {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 15;
+  padding: 8px 14px;
+  border: 1px solid #2f3d37;
+  border-radius: 9px;
+  background: rgba(18, 26, 23, 0.92);
+  color: #e6ece9;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
 }
 </style>

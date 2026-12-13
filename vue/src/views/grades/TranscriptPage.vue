@@ -42,7 +42,7 @@
 
       <section class="panel">
         <el-table :data="skeleton ? [] : rows" row-key="courseId" class="tp-table">
-          <el-table-column :label="$t('transcript.course')" min-width="190" fixed="left">
+          <el-table-column :label="$t('transcript.course')" min-width="190" :fixed="isMobile ? false : 'left'">
             <template #default="{ row }">
               <div class="tp-course">
                 <span class="tp-course__dot" :style="{ background: courseColor(row.courseName) }"></span>
@@ -91,6 +91,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { useMediaQuery } from '@vueuse/core'
 import request from '@/utils/request'
 import { courseColor } from '@/utils/courseColor'
 import SkBlock from '@/components/skeleton/SkBlock.vue'
@@ -107,6 +108,7 @@ const PARTS = [
   { prop: 'examScore', label: 'transcript.exam' },
 ]
 
+const isMobile = useMediaQuery('(max-width: 768px)')
 const data = ref<Record<string, any> | null>(null)
 const loading = ref(false)
 const skeleton = useSkeleton(() => loading.value && !data.value)

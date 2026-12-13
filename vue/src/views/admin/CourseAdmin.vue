@@ -69,7 +69,7 @@
             </el-select>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('admin.courses.actions')" width="110" fixed="right">
+        <el-table-column :label="$t('admin.courses.actions')" width="110" :fixed="isMobile ? false : 'right'">
           <template #default="{ row }">
             <el-button link type="primary" @click="openWizard(row)">{{ $t('admin.courses.edit') }}</el-button>
             <el-button link type="danger" @click="remove(row)">{{ $t('admin.courses.delete') }}</el-button>
@@ -89,6 +89,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
+import { useMediaQuery } from '@vueuse/core'
 import { useRoute, useRouter } from 'vue-router'
 import CourseWizard from './CourseWizard.vue'
 import request from '@/utils/request'
@@ -111,6 +112,7 @@ const STATUS_FILTERS = [
   { value: UNSCHEDULED, label: 'courses.unscheduled' },
 ]
 
+const isMobile = useMediaQuery('(max-width: 768px)')
 const route = useRoute()
 const router = useRouter()
 

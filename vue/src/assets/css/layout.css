@@ -314,10 +314,81 @@
     box-shadow: var(--xm-shadow-pop);
 }
 
-/* 手机：弹窗接近全宽（各页面写在 width 上的百分比会变成内联变量，这里用 !important 覆盖） */
+/* 手机：弹窗接近全宽（各页面写在 width 上的百分比会变成内联变量，这里用 !important 覆盖），
+   抽屉不超过视口宽度，旧式左右排版表单自动切为上下排版并去掉多余右边距，分页允许换行 */
 @media (max-width: 768px) {
     .el-dialog {
         --el-dialog-width: 92% !important;
+        max-width: calc(100vw - 24px);
+    }
+
+    .el-drawer.ltr,
+    .el-drawer.rtl {
+        max-width: 100vw !important;
+    }
+
+    .el-dialog .el-form[style*="padding-right"] {
+        padding-right: 0 !important;
+    }
+
+    .el-dialog .el-form:not(.el-form--label-top) .el-form-item {
+        display: block;
+    }
+
+    .el-dialog .el-form:not(.el-form--label-top) .el-form-item__label {
+        display: block;
+        width: auto !important;
+        height: auto;
+        line-height: 1.5;
+        margin-bottom: 6px;
+        padding-right: 0;
+        text-align: left;
+        justify-content: flex-start;
+    }
+
+    .el-dialog .el-form:not(.el-form--label-top) .el-form-item__content {
+        margin-left: 0 !important;
+    }
+
+    .el-pagination {
+        flex-wrap: wrap;
+        row-gap: 8px;
+    }
+}
+
+@media (max-width: 560px) {
+    .el-drawer.ltr,
+    .el-drawer.rtl {
+        width: 100% !important;
+    }
+}
+
+
+/* 触屏 / 手机端：禁止聚焦输入框自动放大 */
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+    html,
+    body {
+        touch-action: manipulation;
+    }
+
+    input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']),
+    textarea,
+    select,
+    .el-input__inner,
+    .el-textarea__inner,
+    .el-select__input,
+    .el-cascader__search-input,
+    .el-range-input {
+        font-size: 16px !important;
+    }
+
+    .el-input--small {
+        --el-input-height: 28px;
     }
 }
 

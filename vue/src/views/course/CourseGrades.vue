@@ -139,7 +139,7 @@
 
         <div v-if="!rows.length" class="empty-note">{{ $t('space.grades.noMembers') }}</div>
         <el-table v-else :data="visibleRows" row-key="studentId" class="gb-table" size="default">
-          <el-table-column :label="$t('space.grades.student')" min-width="170" fixed>
+          <el-table-column :label="$t('space.grades.student')" min-width="170" :fixed="isMobile ? false : 'left'">
             <template #default="{ row }">
               <div class="gb-who">
                 <UserAvatar :name="row.name" :avatar="row.avatar" :size="28" />
@@ -252,6 +252,7 @@
 
 <script setup lang="ts">
 import { computed, reactive, ref, watch } from 'vue'
+import { useMediaQuery } from '@vueuse/core'
 import { onBeforeRouteLeave, useRoute } from 'vue-router'
 import UserAvatar from '@/components/UserAvatar.vue'
 import SkBlock from '@/components/skeleton/SkBlock.vue'
@@ -286,6 +287,7 @@ type TableRow = Record<string, any>
 const WEIGHT_KEYS: WeightKey[] = ['attendance', 'homework', 'ordinary', 'exam']
 const BUCKETS = ['excellent', 'good', 'medium', 'pass', 'fail']
 
+const isMobile = useMediaQuery('(max-width: 768px)')
 const props = defineProps<{ overview: Record<string, any> }>()
 const emit = defineEmits<{ refresh: [] }>()
 

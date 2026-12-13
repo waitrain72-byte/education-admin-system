@@ -44,6 +44,7 @@
           :page-sizes="[5, 10, 20]"
           :page-size="pageSize"
           layout="total, prev, pager, next"
+          :size="isCompact ? 'small' : 'default'"
           :total="total"
           @current-change="$emit('page-change', $event)"
       />
@@ -52,6 +53,7 @@
 </template>
 
 <script setup lang="ts">
+import { useMediaQuery } from '@vueuse/core'
 import { useSkeleton } from '@/composables/useSkeleton'
 import TableSkeleton from './skeleton/TableSkeleton.vue'
 
@@ -82,6 +84,7 @@ const props = withDefaults(defineProps<{
     actionsWidth: 180,
 })
 
+const isCompact = useMediaQuery('(max-width: 640px)')
 const skeleton = useSkeleton(() => props.loading && !props.data.length)
 
 /** 计算当前页行号：第 n 页的第 index 行 → (pageNum-1)*pageSize + index + 1（跨页连续） */

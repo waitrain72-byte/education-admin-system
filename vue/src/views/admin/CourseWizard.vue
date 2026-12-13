@@ -379,4 +379,24 @@ const save = async () => {
   font-size: 14px;
   color: var(--xm-text-primary);
 }
+
+@media (max-width: 640px) {
+  .cw-steps {
+    padding: 10px 12px;
+  }
+
+  .cw-steps :deep(.el-step__title) {
+    font-size: 12px;
+  }
+
+  .cw-grow {
+    min-width: 0;
+    flex-basis: 100%;
+  }
+
+  .cw-summary {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}
 </style>

@@ -291,6 +291,9 @@ export default {
         dashboard: {
             entry: 'Data Dashboard',
             exit: 'Exit',
+            mobileTitle: 'Best viewed in landscape or desktop',
+            mobileHint: 'This dashboard is designed for 1920×1080 widescreen displays. Rotate your phone or use a desktop for readability.',
+            mobileContinue: 'View anyway',
             adminTitle: 'Teaching Operations',
             adminSubtitle: 'Academic Affairs · Data Dashboard',
             teacherTitle: 'My Teaching',
